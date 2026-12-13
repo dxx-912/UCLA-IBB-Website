@@ -12,7 +12,7 @@
   position: relative;
   display: flex; align-items: center;
   min-height: min(92vh, 900px);
-  padding-block: calc(var(--nav-h) + var(--s-8)) var(--s-12);
+  padding-block: calc(var(--nav-h) + var(--s-6)) var(--s-12);
   background: var(--brand-primary-dark);
   color: var(--text-on-dark);
   overflow: hidden;
@@ -26,61 +26,46 @@
 .hero__scrim {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(105deg, rgba(13, 27, 62, .94) 0%, rgba(13, 27, 62, .82) 42%,
-                            rgba(13, 27, 62, .5) 72%, rgba(13, 27, 62, .42) 100%),
-    linear-gradient(to bottom, rgba(13, 27, 62, .55) 0%, rgba(13, 27, 62, 0) 28%,
-                               rgba(13, 27, 62, 0) 76%, rgba(13, 27, 62, .8) 91%,
-                               rgba(13, 27, 62, 1) 100%);
+    linear-gradient(100deg, rgba(13, 27, 62, .92) 0%, rgba(13, 27, 62, .78) 38%,
+                            rgba(13, 27, 62, .26) 68%, rgba(13, 27, 62, .1) 100%),
+    linear-gradient(to bottom, rgba(13, 27, 62, .4) 0%, rgba(13, 27, 62, 0) 24%,
+                               rgba(13, 27, 62, 0) 80%, rgba(13, 27, 62, 1) 100%);
+}
+/* On a phone the copy spans the whole photo, so the scrim has to as well. */
+@media (max-width: 767px) {
+  .hero__scrim {
+    background: linear-gradient(to bottom, rgba(13, 27, 62, .6) 0%, rgba(13, 27, 62, .74) 30%,
+                                           rgba(13, 27, 62, .74) 72%, rgba(13, 27, 62, 1) 100%);
+  }
 }
 .hero__inner { max-width: 780px; }
-.hero__mark { width: 116px; color: var(--text-on-dark); margin-bottom: var(--s-4); }
 .hero h1 { color: #fff; }
-/* the "WE ARE…" line, resolved to a static, fully legible state */
+/* the "We are" line, read as the start of the name below it */
 .hero__weare {
-  display: block; margin-bottom: 6px;
-  font-family: var(--font-body); font-weight: 600;
-  font-size: clamp(1rem, .9rem + .5vw, 1.25rem);
-  letter-spacing: var(--ls-kicker); text-transform: uppercase;
+  display: block; margin-bottom: var(--s-1);
+  font-family: var(--font-body); font-weight: 500;
+  font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+  line-height: var(--lh-snug); letter-spacing: 0;
   color: var(--brand-accent);
 }
 .hero__tagline {
-  margin-top: var(--s-4);
-  font-size: clamp(.8125rem, .75rem + .3vw, .9375rem);
-  font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  max-width: 34ch; margin-top: var(--s-3);
+  font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.5;
   color: var(--text-on-dark-muted);
 }
-.hero__rule {
-  width: 64px; height: 3px; margin: var(--s-4) 0 0; border: 0; border-radius: 2px;
-  background: var(--brand-accent);
-  transform-origin: left center;
-}
-.hero .btn-row { margin-top: var(--s-6); }
+.hero .btn-row { margin-top: var(--s-4); }
 
-/* hero entrance — resolves to a static state, never gates readability */
-.js .hero__mark, .js .hero__weare, .js .hero h1 .hero__name,
-.js .hero__rule, .js .hero__tagline, .js .hero .btn-row {
-  opacity: 0; transform: translateY(16px);
-  animation: heroIn .8s var(--ease-out) forwards;
+/* one short entrance: the headline, then what follows it */
+.js .hero h1, .js .hero__tagline, .js .hero .btn-row {
+  opacity: 0; transform: translateY(var(--reveal-travel));
+  animation: heroIn var(--dur-slow) var(--ease-out) forwards;
 }
-.js .hero__mark    { animation-delay: .05s; }
-.js .hero__weare   { animation-delay: .22s; }
-.js .hero h1 .hero__name { animation-delay: .34s; }
-.js .hero__rule    { animation-delay: .5s; }
-.js .hero__tagline { animation-delay: .58s; }
-.js .hero .btn-row { animation-delay: .68s; }
+.js .hero__tagline { animation-delay: 60ms; }
+.js .hero .btn-row { animation-delay: 120ms; }
 @keyframes heroIn { to { opacity: 1; transform: none; } }
-
-/* the mark itself wipes in, as if the line work were being drawn */
-.js .hero__mark { -webkit-mask-composite: source-in; }
-.js .hero__mark::after { content: none; }
-.js .hero__mark { clip-path: inset(0 100% 0 0); animation: heroIn .8s var(--ease-out) .05s forwards,
-                                                            drawIn 1.1s var(--ease-out) .12s forwards; }
-@keyframes drawIn { to { clip-path: inset(0 0 0 0); } }
-
 @media (prefers-reduced-motion: reduce) {
-  .js .hero__mark, .js .hero__weare, .js .hero h1 .hero__name,
-  .js .hero__rule, .js .hero__tagline, .js .hero .btn-row {
-    opacity: 1; transform: none; animation: none; clip-path: none;
+  .js .hero h1, .js .hero__tagline, .js .hero .btn-row {
+    opacity: 1; transform: none; animation: none;
   }
 }
 
@@ -96,7 +81,7 @@
   color: var(--text-on-dark-muted);
   overflow: hidden;
 }
-.page-hero h1 { color: #fff; max-width: 16ch; }
+.page-hero h1 { color: #fff; max-width: 18ch; }
 .page-hero .lede { margin-top: var(--s-3); color: var(--text-on-dark-muted); }
 .page-hero__inner { position: relative; z-index: 1; max-width: var(--hero-copy); }
 .page-hero::after {                 /* the mark, ghosted, as a quiet brand watermark */
@@ -123,24 +108,6 @@
 /* Under this the copy takes the whole shell — no strip is left for the mark. */
 @media (max-width: 1023px) { .page-hero::after { content: none; } }
 
-/* ============================== SPLIT ROW ================================= */
-.split {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(var(--s-4), 4vw, var(--s-12));
-  align-items: center;
-}
-.split--media-first .split__media { order: -1; }
-.split__media { position: relative; }
-.split__media img {
-  position: relative; z-index: 1;
-  width: 100%; border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-}
-@media (max-width: 899px) {
-  .split { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
-  .split--media-first .split__media { order: 0; }
-}
-
 /* ---- heading beside its supporting copy, as two real columns ------------ */
 .lead-pair {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -165,19 +132,14 @@
    the same tone rather than into white.
 
    The band ends on a clean edge: flat navy all the way down to the section
-   boundary, meeting the white section below with no ramp. The top padding is
-   cut to half the standard section rhythm — the hero above is the same navy,
-   so the stats can ride high without reading as crowded — while the bottom
-   keeps 85% so the photo is not pinched against the white edge.
+   boundary, meeting the white section below with no ramp. It uses the tight
+   section padding, because the hero above is the same navy.
    ========================================================================= */
 .section--descent {
-  padding-block: calc(var(--section-y) * .85);
+  padding-block: var(--section-y-tight);
   color: var(--text-on-dark-muted);
   background: var(--brand-primary-dark);
 }
-/* the photo clears the stats by more than it would in a plain section, so the
-   band reads as one dark field rather than two stacked blocks */
-.section--descent .feature-photo { margin-top: calc(var(--s-12) * .85); }
 
 .feature-photo {
   position: relative;
@@ -201,126 +163,29 @@
 }
 
 /* =========================== RECRUITMENT BAND =============================
-   The join page's timeline band runs tighter than the standard section rhythm
-   so the five stages read as one compact block, and gives the timeline a
-   companion column: a reserved frame that the recruitment graphic will fill.
-
-   The frame takes the column beside the timeline and is centred in it. Three
-   things are being aligned here, and the row structure is what makes each of
-   them exact rather than eyeballed:
-
-   1. .recruit-grid__main is display:contents, so the timeline and the frame's
-      cell are siblings in the SAME grid row. The cell stretches to that row —
-      i.e. to the timeline's height — and the frame floats centred inside it,
-      out of flow, so the two centrelines coincide exactly. The frame is now the
-      taller of the two and overhangs the row by ~25px top and bottom; keeping
-      it out of flow means that overhang cannot push the button down and undo
-      the spacing in point 3.
-   2. Column 1 is max-content, i.e. exactly as wide as the timeline's longest
-      line (~324px) rather than the half-column the stages used to be stretched
-      across. The apply button sits in row 2 of that column and is centred
-      across it, which puts it on the timeline's true optical centre — centring
-      it on the half-column left it ~108px too far right, floating in the empty
-      space past the ends of the stage text.
-
-      The frame's cell used to span the whole grid and sit at 75% + gap/4,
-      which on a two-column grid of any width IS the centre of the second
-      half-column, and so held the frame on the lede's centreline above it no
-      matter what column 1 did. It now takes column 2 alone and centres in
-      that, i.e. on the centre of the space beside the timeline. The two are
-      not the same point: column 1 is max-content (~324px) rather than a half
-      column, so they differ by ~100px at a 1100px shell.
-   3. The band's bottom padding is carried by the button row itself
-      (--recruit-y above it, the same below it) instead of by the section, so
-      the button sits exactly midway between the timeline and the end of the
-      blue. row-gap is zeroed for the same reason — the grid gap is a column
-      gap only, or it would add itself to the space above the button.
-
-   Below 900px the frame stops floating and stacks between the timeline and the
-   button, rather than dropping away as it did while it was an empty box.
+   Flyer on the left, timeline on the right. The flyer's own 1237x1600 ratio
+   sets the row height and the cards spread out to match it, so both columns
+   start and end together and the QR code is never cropped.
    ========================================================================= */
-.section--recruit {
-  --recruit-y: calc(var(--section-y) * .72);
-  padding-block: var(--recruit-y) 0;
+.recruit__dates { margin-top: 12px; font-size: var(--fs-body); }
+.recruit {
+  display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+  column-gap: 40px;
+  margin-top: var(--s-6);
 }
-
-.recruit-grid {
-  --recruit-gap: clamp(var(--s-4), 5vw, var(--s-12));
-  margin-top: var(--s-8);
-  display: grid; align-items: center;
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-  column-gap: var(--recruit-gap);
-  row-gap: 0;
+.recruit__flyer { align-self: center; }
+.recruit__flyer img { width: 100%; border-radius: var(--radius); }
+.recruit__soon {                        /* holds the flyer's place until there is one */
+  display: grid; place-items: center; aspect-ratio: 1237 / 1600;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--border-subtle-dark); border-radius: var(--radius);
+  font-style: italic;
 }
-.recruit-grid__main { display: contents; }
-.recruit-grid .timeline { grid-area: 1 / 1; }
-/* Column 2 only, so the frame centres in the track beside the timeline
-   rather than against the shell. It no longer overlays column 1, so the
-   cell does not need to be click-through any more. */
-.recruit-grid .recruit-frame-cell {
-  position: relative;
-  grid-column: 2; grid-row: 1;
-  align-self: stretch;
-}
-.recruit-grid__main .btn-row {
-  /* --btn-x: positive moves the button RIGHT, negative moves it LEFT.
-     0px is the timeline's optical centre (point 2 above). Desktop only. */
-  --btn-x: -15px;
-
-  grid-area: 2 / 1;
-  justify-content: center;
-  margin-top: calc(var(--recruit-y) / 2);
-  padding-bottom: var(--recruit-y);
-  /* Offset with position, not transform: .btn-row carries data-reveal, and
-     .js [data-reveal].is-visible sets transform:none at higher specificity,
-     which would cancel a translateX the moment the reveal finished. */
-  position: relative;
-  left: var(--btn-x);
-}
-
-/* Centred in its own column, and centred on the timeline's height. The ratio
-   is the flyer's own 1237x1600, not a rounded 4/5, so the QR code and contact
-   details at its edges are never cropped. */
-.recruit-frame {
-  /* ---- NUDGE THE FLYER HERE ------------------------------------------
-     --flyer-x:  positive moves it RIGHT, negative moves it LEFT
-     --flyer-y:  positive moves it DOWN,  negative moves it UP
-     --flyer-h:  its height; the width follows from the aspect ratio
-
-     0px / 0px means centred in the column beside the timeline, and centred
-     on the timeline's height. Desktop only: below 900px the frame stops
-     floating and these three are ignored.
-     -------------------------------------------------------------------- */
-  --flyer-x: 25px;
-  --flyer-y: 0px;
-  --flyer-h: clamp(384px, 41vw, 624px);
-
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(calc(-50% + var(--flyer-x)), calc(-50% + var(--flyer-y)));
-  height: var(--flyer-h);
-  aspect-ratio: 1237 / 1600;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-}
-.recruit-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-@media (max-width: 899px) {
-  .recruit-grid { grid-template-columns: minmax(0, max-content); column-gap: 0; }
-  /* Stack the flyer between the timeline and the apply button rather than
-     dropping it, since the phone reader is the one who can scan the QR. */
-  .recruit-grid .recruit-frame-cell {
-    position: static; pointer-events: auto;
-    grid-column: 1; grid-row: 2;
-    margin-top: var(--s-8);
-  }
-  .recruit-grid__main .btn-row { grid-row: 3; --btn-x: 0px; }
-  .recruit-frame {
-    position: static; transform: none;
-    height: auto; width: min(100%, 420px);
-    margin-inline: auto;
-  }
+.recruit__apply { justify-content: center; margin-top: var(--s-6); }
+@media (max-width: 1099px) {
+  .recruit { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); max-width: 560px; margin-inline: auto; }
+  .recruit__soon { aspect-ratio: 5 / 2; }
+  .timeline { margin-left: 7px; }        /* keeps the rings inside the column */
 }
 
 /* ============================== CTA BAND ==================================
@@ -343,12 +208,11 @@
   border: 1px solid var(--border-subtle-dark);
   border-radius: var(--radius-lg);
   text-decoration: none; color: var(--text-on-dark-muted);
-  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
-              transform var(--dur) var(--ease);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .path:hover {
   background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3);
-  transform: translateY(-4px); color: var(--text-on-dark-muted);
+  color: var(--text-on-dark-muted);
 }
 .path__title {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
@@ -358,7 +222,7 @@
 .path__title span { white-space: nowrap; }
 .path__title svg { width: 20px; height: 20px; color: var(--brand-accent); flex: none;
                    transition: transform var(--dur) var(--ease); }
-.path:hover .path__title svg { transform: translateX(4px); }
+.path:hover .path__title svg { transform: translateX(2px); }
 .path__body { font-size: var(--fs-sm); }
 /* light variant, on the contact page */
 .paths--light .path { background: var(--surface-white); border-color: var(--border-subtle);
@@ -370,34 +234,32 @@
 /* ============================== TEAM ======================================
    One card component for every member; the grid is what changes per tier.
    ========================================================================= */
-.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
 .team-grid { justify-items: stretch; }
 .team-grid > .member { width: 100%; }
 
-/* The board sits three up, and twelve divides evenly by three (and by two, and by
-   one) — so every row of the board is full at every breakpoint. Its frames run
-   20% smaller on both axes; the 4/5 ratio ties height to width, so width does it. */
-.team-grid--board .member__frame { width: 80%; }
+/* The board is twelve people, four up in three rows. Twelve also divides by three,
+   two and one, so every row stays full at each breakpoint below. */
 
 /* Consultants wrap as flex rather than grid. A hand-maintained roster seldom
    divides evenly into the column count, so the row that ends the list is usually
    short. Flex centres that trailing row instead of leaving a run of empty cells
-   hanging off the right — whatever the count happens to be, which is why this
-   note names none. Column counts are unchanged; the widths below restate them. */
-.team-grid--members { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+   hanging off the right, whatever the count happens to be. */
+.team-grid--members { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-4) var(--s-3); }
 .team-grid--members > .member { width: calc((100% - var(--s-3) * 5) / 6); }
 
+/* At every width a consultant's portrait is no larger than a board member's. */
 @media (max-width: 1199px) {
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .team-grid--members > .member { width: calc((100% - var(--s-3) * 2) / 3); }
+  .team-grid--members > .member { width: calc((100% - var(--s-3) * 4) / 5); }
+}
+@media (max-width: 899px) {
+  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .team-grid--members > .member { width: calc((100% - var(--s-3) * 3) / 4); }
 }
 @media (max-width: 767px) {
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
-  .team-grid--members > .member { width: calc((100% - var(--s-3)) / 2); }
-}
-@media (max-width: 479px) {
-  .team-grid { grid-template-columns: minmax(0, 1fr); }
-  .team-grid--members > .member { width: 100%; }
+  .team-grid, .team-grid--members { gap: var(--s-4) var(--s-2); }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid--members > .member { width: calc((100% - var(--s-2)) / 2); }
 }
 
 .member { display: flex; flex-direction: column; }
@@ -411,7 +273,7 @@
 }
 .member__frame > img {          /* the portrait; the badge img is nested deeper */
   width: 100%; height: 100%; object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease), filter var(--dur-slow) var(--ease);
+  transition: filter var(--dur) var(--ease);
 }
 .member__frame::after {               /* soft navy duotone, evens out mixed lighting */
   content: ""; position: absolute; inset: 0;
@@ -420,28 +282,17 @@
   opacity: .55;
   transition: opacity var(--dur-slow) var(--ease);
 }
-.member:hover .member__frame > img { transform: scale(1.045); }
-
-/* monogram, for members with no photograph on the current site */
-.member__frame--empty {
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(150deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
-}
-.member__initials {
-  font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
-  font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .82);
-}
-.member__frame--empty::after { content: none; }
 
 .member__name {
   margin-top: var(--s-2);
   font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600;
   color: var(--text-primary); line-height: 1.35;
 }
-.member__role { margin-top: 2px; font-size: var(--fs-sm); color: var(--brand-primary-mid); font-weight: 500; }
+.member__role { margin-top: 4px; font-size: var(--fs-sm); color: var(--brand-primary-mid); font-weight: 500; }
+.member__year { margin-top: 0; font-size: var(--fs-sm); color: var(--text-muted); }
 .member__where {
   margin-top: 4px; font-size: var(--fs-xs); color: var(--text-muted);
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 4px;
 }
 .member__where svg { width: 13px; height: 13px; flex: none; opacity: .7; }
 
@@ -468,10 +319,10 @@
   border: calc(var(--badge) * 2 / 56) solid rgba(255, 255, 255, .95);
   border-radius: 50%;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
-  transform: scale(.86);
+  transform: scale(.96);
   transition: transform var(--dur) var(--ease);
 }
-/* Consultant cards run six to a row against the board's three, so the button
+/* Consultant cards run six to a row against the board's four, so the button
    that suits a board portrait sits too heavy on them. */
 .team-grid--members .member__badge { --badge: 42px; }
 /* Greyscale is scoped to the portrait, and the scrim is neutral black rather than
@@ -495,14 +346,6 @@
 
 
 /* ============================== MISC ====================================== */
-.rule-list { border-top: 1px solid var(--border-subtle); }
-.rule-list li {
-  display: flex; gap: var(--s-2); align-items: flex-start;
-  padding: var(--s-2) 0; border-bottom: 1px solid var(--border-subtle);
-  font-size: var(--fs-sm);
-}
-.rule-list svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--brand-accent); }
-
 .contact-grid {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: clamp(var(--s-4), 5vw, var(--s-12));

@@ -54,7 +54,6 @@ a:hover { color: var(--brand-primary); }
   outline-offset: 3px;
   border-radius: 3px;
 }
-.on-dark :focus-visible, .is-dark :focus-visible { outline-color: var(--brand-accent); }
 
 ::selection { background: var(--brand-accent); color: var(--brand-primary-dark); }
 
@@ -84,18 +83,13 @@ a:hover { color: var(--brand-primary); }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.shell--wide   { max-width: var(--content-wide); }
-.shell--narrow { max-width: var(--content-narrow); }
+.shell--wall { max-width: calc(1320px + 2 * var(--gutter)); }   /* the logo wall only */
 
 .section { padding-block: var(--section-y); }
 .section--tight { padding-block: var(--section-y-tight); }
-/* Halves a section's top padding only. For blocks whose heading would otherwise
-   sit under a full section's worth of space stacked on whatever the preceding
-   block already pads with — which reads as a gap rather than a break. */
-.section--tight-top { padding-top: calc(var(--section-y) * .5); }
-.section--tight-bottom { padding-bottom: calc(var(--section-y) * .5); }
-/* Both sides at 80% of a full section, kept symmetric. */
-.section--y-80 { padding-block: calc(var(--section-y) * .8); }
+/* Every section pads by --section-y or --section-y-tight, never a third value.
+   This one tightens the top only, where a page hero already sits above. */
+.section--tight-top { padding-top: var(--section-y-tight); }
 
 /* Section ground colours — alternated down each page so no two adjacent
    sections share a background and dividers are never needed. */
@@ -108,23 +102,7 @@ a:hover { color: var(--brand-primary); }
 .section--navy h1, .section--navy h2, .section--navy h3, .section--navy h4,
 .section--blue h1, .section--blue h2, .section--blue h3, .section--blue h4 { color: var(--text-on-dark); }
 
-/* ---- grid helpers ------------------------------------------------------- */
-.grid { display: grid; gap: var(--s-4); }
-.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-@media (max-width: 1199px) {
-  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 767px) {
-  .grid--2, .grid--3, .grid--4 { grid-template-columns: minmax(0, 1fr); }
-}
-
 .stack > * + * { margin-top: var(--s-2); }
-.stack-3 > * + * { margin-top: var(--s-3); }
-.stack-4 > * + * { margin-top: var(--s-4); }
 
 .lede {
   font-size: var(--fs-lede);
@@ -134,8 +112,6 @@ a:hover { color: var(--brand-primary); }
 }
 .section--navy .lede, .section--blue .lede { color: var(--text-on-dark-muted); }
 
-.measure { max-width: 62ch; }
-.center { text-align: center; margin-inline: auto; }
 
 /* ============================================================================
    The logo mark
@@ -151,12 +127,6 @@ a:hover { color: var(--brand-primary); }
   -webkit-mask-repeat: no-repeat;   mask-repeat: no-repeat;
   -webkit-mask-position: center;    mask-position: center;
   -webkit-mask-size: contain;       mask-size: contain;
-}
-/* Below ~48px the continent line work disappears; swap to the simplified mark. */
-.bear--simple {
-  aspect-ratio: var(--bear-simple-ratio);
-  -webkit-mask-image: url(../assets/logos/bear-simple.svg);
-          mask-image: url(../assets/logos/bear-simple.svg);
 }
 
 /* ---- the full lockup: mark over a two-line wordmark split by a gold rule -- */

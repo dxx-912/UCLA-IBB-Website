@@ -56,13 +56,12 @@
   --fs-lede:    clamp(1.0625rem, 1rem + .3vw, 1.1875rem); /* 17 → 19  intro copy */
   --fs-body:    1.0625rem;                                /*      17 */
   --fs-sm:      .9375rem;                                 /*      15 */
-  --fs-xs:      .8125rem;                                 /*      13  kickers, meta */
+  --fs-xs:      .8125rem;                                 /*      13  labels, meta */
 
   --lh-tight: 1.08;
   --lh-snug:  1.25;
   --lh-body:  1.65;
 
-  --ls-kicker: .14em;   /* uppercase labels */
   --ls-tight:  -.022em; /* large display text */
 
   /* ---- spacing — 8px base, multiples only ------------------------------- */
@@ -81,8 +80,6 @@
 
   /* ---- layout ----------------------------------------------------------- */
   --content: 1280px;        /* default max content width */
-  --content-wide: 1440px;
-  --content-narrow: 760px;  /* long-form prose */
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --nav-h: 76px;
 
@@ -98,11 +95,10 @@
   --dur-fast: 160ms;
   --dur:      260ms;
   --dur-slow: 480ms;
-  --reveal-travel: 20px;
+  --reveal-travel: 12px;
 
   /* ---- logo aspect ratios (from the traced SVG viewBoxes) --------------- */
   --bear-ratio: 694 / 400;
-  --bear-simple-ratio: 698 / 403;
 }
 
 @media (max-width: 767px) {

@@ -66,11 +66,12 @@
       return;
     }
     /* Stagger siblings inside a shared [data-reveal-group] so a row of three
-       cards arrives in sequence rather than all at once. */
+       cards arrives in sequence rather than all at once. It restarts every six
+       items so nothing far down a long grid waits on its place in the list. */
     $$("[data-reveal-group]").forEach(function (group) {
       var step = parseInt(group.getAttribute("data-reveal-group"), 10) || 80;
       $$("[data-reveal]", group).forEach(function (el, i) {
-        el.style.setProperty("--reveal-delay", (i * step) + "ms");
+        el.style.setProperty("--reveal-delay", ((i % 6) * Math.min(step, 60)) + "ms");
       });
     });
 
@@ -83,40 +84,6 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
     items.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ------------------------------------------------------------- counters -- */
-  function initCounters() {
-    var nums = $$("[data-count]");
-    if (!nums.length) return;
-
-    var run = function (el) {
-      var target = parseFloat(el.getAttribute("data-count"));
-      var suffix = el.getAttribute("data-suffix") || "";
-      if (reduced.matches || isNaN(target)) { el.textContent = target + suffix; return; }
-      var dur = 1400, t0 = null;
-      var tick = function (now) {
-        if (t0 === null) t0 = now;
-        var p = Math.min((now - t0) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);          /* ease-out cubic */
-        el.textContent = Math.round(target * eased) + suffix;   /* keep the suffix so the
-                                                                   number never resizes at the end */
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if (!("IntersectionObserver" in window)) { nums.forEach(run); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        run(e.target); io.unobserve(e.target);
-      });
-    }, { threshold: 0.5 });
-    nums.forEach(function (el) {
-      el.textContent = "0" + (el.getAttribute("data-suffix") || "");
-      io.observe(el);
-    });
   }
 
   /* ------------------------------------------------------------ accordion -- */
@@ -197,7 +164,7 @@
         .then(function (r) { if (!r.ok) throw new Error("bad status"); return r; })
         .then(function () {
           form.reset();
-          if (status) { status.textContent = "Thank you, we'll be in touch shortly."; status.setAttribute("data-tone", "ok"); }
+          if (status) { status.textContent = "Thank you, we’ll be in touch shortly."; status.setAttribute("data-tone", "ok"); }
         })
         .catch(function () {
           if (status) {
@@ -304,7 +271,7 @@
   }
 
   function init() {
-    initNav(); initReveals(); initCounters(); initAccordion();
+    initNav(); initReveals(); initAccordion();
     initGallery(); initForm(); initSignup(); initYear();
   }
 

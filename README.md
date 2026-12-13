@@ -8,7 +8,7 @@ Live site: www.ibbatucla.com
 
 ## Pages
 
-Home, Team (with a region filter), Work With Us (for clients), Join Us (for members), and Contact.
+Home, Team, Work with us (for clients), Join us (for members), and Contact.
 
 ## Run it locally
 
